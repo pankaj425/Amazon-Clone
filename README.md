@@ -49,11 +49,10 @@ amazon clone/
 Open `index.html` directly in a browser, or serve the folder with any static server:
 
 ```bash
-cd "amazon clone"
-[python -m http.server 8000](https://pankaj425.github.io/Amazon-Clone/)
+https://pankaj425.github.io/Amazon-Clone/
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `(https://pankaj425.github.io/Amazon-Clone/)`.
 
 ## Notes
 
