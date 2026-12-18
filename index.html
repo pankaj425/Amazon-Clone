@@ -1,0 +1,774 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop deals on electronics, home essentials, fashion, and more. A polished Amazon-inspired storefront demo built with HTML, CSS, and JavaScript." />
+  <title>Amazon Clone | Shop Everything</title>
+  <link rel="icon" href="amazon-logo.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#shop">Skip to products</a>
+
+  <!-- Top promo bar -->
+  <div class="promo-bar">
+    <p><i class="fa-solid fa-truck-fast"></i> Free delivery on orders over <strong>₹3,000</strong> &middot; Fast, reliable, and right to your door</p>
+    <button class="promo-close" id="promoClose" aria-label="Dismiss promo">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="nav-main">
+      <a class="brand" href="#" data-scroll-top>
+        <div class="brand-logo">
+          <span class="brand-wordmark">amazon</span><span class="brand-smile"></span>
+        </div>
+        <span class="brand-domain">.in</span>
+      </a>
+
+      <button class="deliver-to" id="deliverToBtn" aria-label="Deliver to Kushinagar 274403. Choose delivery location.">
+        <i class="fa-solid fa-location-dot"></i>
+        <div class="deliver-text">
+          <span class="deliver-label">Deliver to</span>
+          <span class="deliver-value" id="deliverLocation">Kushinagar 274403</span>
+        </div>
+      </button>
+
+      <div class="search-bar" id="searchBar">
+        <div class="search-category">
+          <select id="searchCategory" aria-label="Search category">
+            <option value="all">All</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="home">Home & Kitchen</option>
+            <option value="books">Books</option>
+            <option value="beauty">Beauty</option>
+            <option value="toys">Toys & Games</option>
+          </select>
+          <i class="fa-solid fa-caret-down search-caret"></i>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search Amazon.in" autocomplete="off" aria-label="Search products" />
+        <button class="search-btn" id="searchBtn" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <div class="nav-lang" aria-label="Language selector">
+        <img src="https://flagcdn.com/w20/in.png" alt="India flag" class="flag-icon" width="20" height="14">
+        <span>EN</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+
+      <button class="nav-account" id="accountBtn" aria-haspopup="true" aria-expanded="false">
+        <span class="nav-line-1">Hello, <span id="accountName">sign in</span></span>
+        <span class="nav-line-2">Account &amp; Lists <i class="fa-solid fa-caret-down"></i></span>
+      </button>
+
+      <button class="nav-returns" id="ordersBtn">
+        <span class="nav-line-1">Returns</span>
+        <span class="nav-line-2">&amp; Orders</span>
+      </button>
+
+      <button class="nav-cart" id="cartBtn">
+        <div class="cart-icon-wrap">
+          <span class="cart-count" id="cartCount">0</span>
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+        <span class="nav-line-2 cart-label">Cart</span>
+      </button>
+
+      <button class="nav-wishlist" id="wishlistBtn">
+        <div class="cart-icon-wrap">
+          <span class="cart-count wishlist-count" id="wishlistCount">0</span>
+          <i class="fa-regular fa-heart"></i>
+        </div>
+        <span class="nav-line-2 wishlist-label">Wishlist</span>
+      </button>
+    </div>
+
+    <div class="nav-sub">
+      <button class="sub-all" id="menuToggle" aria-label="All menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+        <span>All</span>
+      </button>
+      <nav class="sub-links" aria-label="Secondary navigation">
+        <a href="#" data-filter="deals" class="sub-link">Today's Deals</a>
+        <a href="#" data-filter="electronics" class="sub-link">Electronics</a>
+        <a href="#" data-filter="home" class="sub-link">Home &amp; Kitchen</a>
+        <a href="#" data-filter="fashion" class="sub-link">Fashion</a>
+        <a href="#" data-filter="beauty" class="sub-link">Beauty</a>
+        <a href="#" data-filter="books" class="sub-link">Books</a>
+        <a href="#" data-filter="all" class="sub-link">Customer Service</a>
+      </nav>
+      <a class="sub-promo" href="#" data-filter="deals">
+        <span class="sub-promo-highlight">Great Indian Festival</span>
+        <span class="sub-promo-sub">| Shop top deals</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile search (visible on small screens) -->
+  <div class="mobile-search">
+    <div class="mobile-search-inner">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="mobileSearchInput" placeholder="Search Amazon.in" aria-label="Search products mobile" />
+      <button id="mobileSearchBtn" aria-label="Search">Go</button>
+    </div>
+  </div>
+
+  <!-- Side menu drawer -->
+  <aside class="side-menu" id="sideMenu" aria-hidden="true">
+    <div class="side-menu-overlay" id="sideMenuOverlay"></div>
+    <div class="side-menu-panel" role="dialog" aria-label="Browse menu">
+      <div class="side-menu-header">
+        <div class="side-menu-user">
+          <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <p class="side-menu-greet">Hello, <span id="menuAccountName">sign in</span></p>
+            <p class="side-menu-sub">Browse Amazon</p>
+          </div>
+        </div>
+        <button class="side-menu-close" id="sideMenuClose" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="side-menu-body">
+        <div class="menu-section">
+          <h2>Trending</h2>
+          <button class="menu-item" data-filter="deals"><i class="fa-solid fa-fire"></i> Best Sellers</button>
+          <button class="menu-item" data-filter="deals"><i class="fa-solid fa-bolt"></i> New Releases</button>
+          <button class="menu-item" data-filter="deals"><i class="fa-solid fa-tag"></i> Today's Deals</button>
+          <button class="menu-item" id="menuWishlist"><i class="fa-regular fa-heart"></i> Wishlist</button>
+        </div>
+        <div class="menu-section">
+          <h2>Shop by Category</h2>
+          <button class="menu-item" data-filter="electronics"><i class="fa-solid fa-laptop"></i> Electronics</button>
+          <button class="menu-item" data-filter="fashion"><i class="fa-solid fa-shirt"></i> Fashion</button>
+          <button class="menu-item" data-filter="home"><i class="fa-solid fa-couch"></i> Home &amp; Kitchen</button>
+          <button class="menu-item" data-filter="beauty"><i class="fa-solid fa-spa"></i> Beauty &amp; Personal Care</button>
+          <button class="menu-item" data-filter="books"><i class="fa-solid fa-book"></i> Books</button>
+          <button class="menu-item" data-filter="toys"><i class="fa-solid fa-gamepad"></i> Toys &amp; Games</button>
+          <button class="menu-item" data-filter="all"><i class="fa-solid fa-border-all"></i> See all</button>
+        </div>
+        <div class="menu-section">
+          <h2>Help &amp; Settings</h2>
+          <button class="menu-item" id="menuSignIn"><i class="fa-solid fa-user-circle"></i> Your Account</button>
+          <button class="menu-item" id="menuLocation"><i class="fa-solid fa-location-dot"></i> Choose location</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="mainContent">
+  <!-- Hero / Carousel -->
+  <section class="hero" aria-label="Featured promotions">
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slide active" style="--hero-bg: linear-gradient(120deg, #f7d7a8 0%, #f0c27a 45%, #e7a95c 100%);">
+        <div class="hero-slide-inner">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">Top picks for you</p>
+            <h1>Upgrade your everyday essentials</h1>
+            <p class="hero-sub">Discover deals on electronics, home, fashion and more — curated to make life easier.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#shop" id="heroShopBtn">Shop now</a>
+              <a class="btn-secondary" href="#" data-filter="deals">See today's deals</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-visual-card">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Featured watch and accessories" class="hero-img" />
+              <div class="hero-price-tag">
+                <span class="tag-label">Starting at</span>
+                <span class="tag-price">₹2,799</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="--hero-bg: linear-gradient(120deg, #d7e8f7 0%, #b9d7f0 45%, #9cc3e6 100%);">
+        <div class="hero-slide-inner">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">New arrivals</p>
+            <h2>Smart gadgets for a smarter home</h2>
+            <p class="hero-sub">From headphones to smart watches — find the latest tech at prices you'll love.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#" data-filter="electronics">Shop electronics</a>
+              <a class="btn-secondary" href="#shop">Explore all</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-visual-card">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Premium headphones" class="hero-img" />
+              <div class="hero-price-tag">
+                <span class="tag-label">Up to</span>
+                <span class="tag-price">40% off</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="--hero-bg: linear-gradient(120deg, #f3e1d6 0%, #ebcdb8 45%, #dfa989 100%);">
+        <div class="hero-slide-inner">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">Refresh your space</p>
+            <h2>Make your home feel like you</h2>
+            <p class="hero-sub">Beautiful decor, cozy essentials, and smart storage — all in one place.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#" data-filter="home">Shop home</a>
+              <a class="btn-secondary" href="#shop">Browse picks</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-visual-card">
+              <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="Cozy home interior" class="hero-img" />
+              <div class="hero-price-tag">
+                <span class="tag-label">Min.</span>
+                <span class="tag-price">30% off</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous slide">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next slide">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <div class="hero-dots" id="heroDots" aria-label="Slide indicators">
+      <button class="hero-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+      <button class="hero-dot" data-slide="1" aria-label="Go to slide 2"></button>
+      <button class="hero-dot" data-slide="2" aria-label="Go to slide 3"></button>
+    </div>
+    <div class="hero-fade"></div>
+  </section>
+  <!-- Category tiles (overlapping hero) -->
+  <section class="category-tiles" aria-label="Shop by category">
+    <div class="container">
+      <div class="tiles-grid">
+        <article class="tile-card">
+          <h2>Revamp your home in style</h2>
+          <div class="tile-quad">
+            <a href="#" class="quad-item" data-filter="home" data-search="cushion covers">
+              <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=300&q=70" alt="Cushion covers and bedsheets" />
+              <span>Cushion covers &amp; more</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="home" data-search="vases decor">
+              <img src="https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=300&q=70" alt="Figurines and vases" />
+              <span>Figurines &amp; vases</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="home" data-search="home storage">
+              <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=300&q=70" alt="Home storage" />
+              <span>Home storage</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="home" data-search="lighting">
+              <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=300&q=70" alt="Lighting solutions" />
+              <span>Lighting solutions</span>
+            </a>
+          </div>
+          <a class="tile-link" href="#" data-filter="home">Explore all</a>
+        </article>
+
+        <article class="tile-card">
+          <h2>Appliances for your home</h2>
+          <div class="tile-quad">
+            <a href="#" class="quad-item" data-filter="electronics" data-search="air conditioner">
+              <img src="https://images.unsplash.com/photo-1631545806609-35d4d40c9095?auto=format&fit=crop&w=300&q=70" alt="Air conditioner" />
+              <span>Air conditioners</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="electronics" data-search="refrigerator">
+              <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=300&q=70" alt="Refrigerator" />
+              <span>Refrigerators</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="electronics" data-search="microwave">
+              <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=300&q=70" alt="Microwave" />
+              <span>Microwaves</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="electronics" data-search="washing machine">
+              <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=300&q=70" alt="Washing machine" />
+              <span>Washing machines</span>
+            </a>
+          </div>
+          <a class="tile-link" href="#" data-filter="electronics">See more</a>
+        </article>
+
+        <article class="tile-card">
+          <h2>Starting ₹799 | Headphones</h2>
+          <div class="tile-quad">
+            <a href="#" class="quad-item" data-filter="electronics" data-search="boat headphones">
+              <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=300&q=70" alt="boAt headphones" />
+              <span>Starting ₹999 | boAt</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="electronics" data-search="boult headphones">
+              <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=300&q=70" alt="Wireless earbuds" />
+              <span>Starting ₹1,299 | boult</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="electronics" data-search="noise headphones">
+              <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=300&q=70" alt="Noise headphones" />
+              <span>Starting ₹1,999 | Noise</span>
+            </a>
+            <a href="#" class="quad-item" data-filter="electronics" data-search="zebronics headphones">
+              <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=300&q=70" alt="Zebronics headphones" />
+              <span>Starting ₹799 | Zebronics</span>
+            </a>
+          </div>
+          <a class="tile-link" href="#" data-filter="electronics" data-search="headphones">See all offers</a>
+        </article>
+
+        <article class="tile-card tile-card-signin">
+          <div class="signin-card">
+            <h3>Sign in for your best experience</h3>
+            <button class="btn-primary btn-block" id="tileSignInBtn">Sign in securely</button>
+          </div>
+          <div class="signin-ad">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=500&q=70" alt="Shopping bags" />
+            <div class="signin-ad-copy">
+              <p class="ad-label">Your deals, your way</p>
+              <p class="ad-sub">Join for personalized picks</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Deals / Product strip -->
+  <section class="product-strip" aria-label="Today's deals">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2>Today's Deals</h2>
+          <p class="section-sub">Hand-picked picks at prices you'll love</p>
+        </div>
+        <div class="section-head-right">
+          <div class="deal-timer" aria-live="polite">
+            <i class="fa-regular fa-clock"></i>
+            <span>Ends in</span>
+            <span class="timer-value" id="dealTimer">00:00:00</span>
+          </div>
+          <a class="section-link" href="#" data-filter="deals">See all deals <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="strip-wrapper">
+        <button class="strip-arrow strip-arrow-prev" id="dealsPrev" aria-label="Scroll deals left">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="product-strip-track" id="dealsTrack">
+          <!-- Deal cards rendered by JS -->
+        </div>
+        <button class="strip-arrow strip-arrow-next" id="dealsNext" aria-label="Scroll deals right">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recently viewed rail -->
+  <section class="recently-viewed" id="recentlyViewedSection" aria-label="Recently viewed products">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-left">
+          <p class="section-eyebrow">Pick up where you left off</p>
+          <h2>Recently viewed</h2>
+          <p class="section-sub">Items you looked at are saved here for this browser.</p>
+        </div>
+        <div class="section-head-right">
+          <a class="section-link" href="#" id="clearRecent">Clear history <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="strip-wrapper">
+        <button class="strip-arrow strip-arrow-prev" id="recentPrev" aria-label="Scroll recently viewed left">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="product-strip-track" id="recentTrack"></div>
+        <button class="strip-arrow strip-arrow-next" id="recentNext" aria-label="Scroll recently viewed right">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main shop section -->
+  <section class="shop" id="shop" aria-label="Products">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-left">
+          <p class="section-eyebrow">Inspired by your browsing</p>
+          <h2 id="shopTitle">Recommended for you</h2>
+          <p class="section-sub" id="shopSubtitle">Explore popular picks across every category</p>
+        </div>
+        <div class="section-head-right">
+          <div class="results-count" id="resultsCount"></div>
+          <div class="sort-wrap">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Customer rating</option>
+              <option value="newest">Newest arrivals</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Filters">
+          <div class="filters-head">
+            <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+            <button class="filters-clear" id="clearFilters">Clear all</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>Category</h4>
+            <label class="filter-option"><input type="radio" name="category" value="all" checked /> <span>All</span></label>
+            <label class="filter-option"><input type="radio" name="category" value="electronics" /> <span>Electronics</span></label>
+            <label class="filter-option"><input type="radio" name="category" value="fashion" /> <span>Fashion</span></label>
+            <label class="filter-option"><input type="radio" name="category" value="home" /> <span>Home &amp; Kitchen</span></label>
+            <label class="filter-option"><input type="radio" name="category" value="beauty" /> <span>Beauty</span></label>
+            <label class="filter-option"><input type="radio" name="category" value="books" /> <span>Books</span></label>
+            <label class="filter-option"><input type="radio" name="category" value="toys" /> <span>Toys &amp; Games</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Customer rating</h4>
+            <label class="filter-option"><input type="radio" name="rating" value="0" checked /> <span>All ratings</span></label>
+            <label class="filter-option"><input type="radio" name="rating" value="4" /> <span class="stars-label"><span class="stars">★★★★</span>& Up</span></label>
+            <label class="filter-option"><input type="radio" name="rating" value="3" /> <span class="stars-label"><span class="stars">★★★</span>& Up</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Price</h4>
+            <label class="filter-option"><input type="radio" name="price" value="all" checked /> <span>All prices</span></label>
+            <label class="filter-option"><input type="radio" name="price" value="under1000" /> <span>Under ₹1,000</span></label>
+            <label class="filter-option"><input type="radio" name="price" value="1000-3000" /> <span>₹1,000 to ₹3,000</span></label>
+            <label class="filter-option"><input type="radio" name="price" value="3000-10000" /> <span>₹3,000 to ₹10,000</span></label>
+            <label class="filter-option"><input type="radio" name="price" value="10000plus" /> <span>₹10,000 &amp; above</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Brand</h4>
+            <div class="brand-filters" id="brandFilters">
+              <!-- Brand checkboxes rendered by JS -->
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Discount</h4>
+            <label class="filter-option"><input type="radio" name="discount" value="0" checked /> <span>Any discount</span></label>
+            <label class="filter-option"><input type="radio" name="discount" value="20" /> <span>20% or more</span></label>
+            <label class="filter-option"><input type="radio" name="discount" value="40" /> <span>40% or more</span></label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Deals</h4>
+            <label class="filter-option filter-option-check">
+              <input type="checkbox" id="dealOnly" />
+              <span>Today's deals only</span>
+            </label>
+            <label class="filter-option filter-option-check">
+              <input type="checkbox" id="primeOnly" />
+              <span><span class="prime-badge-inline">prime</span> Prime eligible</span>
+            </label>
+          </div>
+        </aside>
+
+        <div class="products-area">
+          <div class="active-filters" id="activeFilters"></div>
+          <div class="product-grid" id="productGrid">
+            <!-- Product cards rendered by JS -->
+          </div>
+          <div class="no-results" id="noResults">
+            <div class="no-results-icon"><i class="fa-solid fa-box-open"></i></div>
+            <h3>No products found</h3>
+            <p>Try adjusting your filters or search term to find what you're looking for.</p>
+            <button class="btn-primary" id="resetFromEmpty">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Feature highlights -->
+  <section class="features" aria-label="Why shop with us">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <div>
+            <h4>Fast, free delivery</h4>
+            <p>On orders over ₹3,000. Get it when you need it.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h4>Secure payments</h4>
+            <p>Your information is protected at every step.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <div>
+            <h4>Easy returns</h4>
+            <p>Not happy? Return it within 30 days, hassle-free.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+          <div>
+            <h4>24/7 support</h4>
+            <p>We're here to help, anytime you need us.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / sign-in banner -->
+  <section class="signin-banner">
+    <div class="container signin-banner-inner">
+      <div class="signin-banner-copy">
+        <h2>See personalized recommendations</h2>
+        <p>Sign in to get picks tailored just for you.</p>
+      </div>
+      <div class="signin-banner-actions">
+        <button class="btn-primary" id="bannerSignInBtn">Sign in</button>
+        <p class="new-customer">New customer? <a href="#" id="bannerStartHere">Start here.</a></p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <button class="back-to-top" id="backToTop">
+      Back to top
+    </button>
+
+    <div class="footer-main">
+      <div class="container footer-cols">
+        <div class="footer-col">
+          <h3>Get to Know Us</h3>
+          <a href="#">About Amazon</a>
+          <a href="#">Careers</a>
+          <a href="#">Press Releases</a>
+          <a href="#">Amazon Science</a>
+        </div>
+        <div class="footer-col">
+          <h3>Connect with Us</h3>
+          <a href="#">Facebook</a>
+          <a href="#">Twitter</a>
+          <a href="#">Instagram</a>
+        </div>
+        <div class="footer-col">
+          <h3>Make Money with Us</h3>
+          <a href="#">Sell on Amazon</a>
+          <a href="#">Sell under Amazon Accelerator</a>
+          <a href="#">Protect and Build Your Brand</a>
+          <a href="#">Amazon Global Selling</a>
+          <a href="#">Become an Affiliate</a>
+          <a href="#">Fulfilment by Amazon</a>
+        </div>
+        <div class="footer-col">
+          <h3>Let Us Help You</h3>
+          <a href="#">COVID-19 and Amazon</a>
+          <a href="#">Your Account</a>
+          <a href="#">Returns Centre</a>
+          <a href="#">100% Purchase Protection</a>
+          <a href="#">Amazon App Download</a>
+          <a href="#">Help</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-mid">
+      <div class="container footer-mid-inner">
+        <div class="footer-brand">
+          <span class="brand-wordmark">amazon</span><span class="brand-smile"></span>
+        </div>
+        <div class="footer-selectors">
+          <button class="footer-select"><i class="fa-solid fa-globe"></i> English</button>
+          <button class="footer-select">
+            <img src="https://flagcdn.com/w20/in.png" alt="India" width="18" height="13"> India
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div class="footer-services">
+          <a href="#" class="footer-service">
+            <span class="service-name">AbeBooks</span>
+            <span class="service-desc">Books, art &amp; collectibles</span>
+          </a>
+          <a href="#" class="footer-service">
+            <span class="service-name">Amazon Web Services</span>
+            <span class="service-desc">Scalable Cloud Computing Services</span>
+          </a>
+          <a href="#" class="footer-service">
+            <span class="service-name">Prime Video</span>
+            <span class="service-desc">Streaming of movies &amp; TV shows</span>
+          </a>
+          <a href="#" class="footer-service">
+            <span class="service-name">Amazon Music</span>
+            <span class="service-desc">Stream millions of songs</span>
+          </a>
+        </div>
+        <div class="footer-legal">
+          <div class="footer-legal-links">
+            <a href="#">Conditions of Use &amp; Sale</a>
+            <a href="#">Privacy Notice</a>
+            <a href="#">Interest-Based Ads</a>
+          </div>
+          <p class="footer-copy">&copy; 1996-2026, Amazon Clone (Demo), Inc. or its affiliates. Built for learning purposes.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Compare bar -->
+  <div class="compare-bar" id="compareBar" aria-hidden="true">
+    <div class="container compare-bar-inner">
+      <div class="compare-bar-copy">
+        <i class="fa-solid fa-code-compare"></i>
+        <span><strong id="compareCount">0</strong> selected to compare <small>(max 4)</small></span>
+      </div>
+      <div class="compare-items" id="compareItems"></div>
+      <div class="compare-actions">
+        <button class="btn-ghost" id="clearCompare">Clear</button>
+        <button class="btn-primary" id="compareNow">Compare now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-overlay" id="cartOverlay"></div>
+    <div class="drawer-panel" role="dialog" aria-label="Shopping cart">
+      <div class="drawer-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Your Cart</h3>
+        <button class="drawer-close" id="cartClose" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-body" id="cartItems">
+        <!-- Cart items rendered by JS -->
+      </div>
+      <div class="drawer-footer">
+        <div class="cart-summary">
+          <div class="cart-summary-row">
+            <span>Subtotal</span>
+            <span class="cart-subtotal" id="cartSubtotal">₹0</span>
+          </div>
+          <p class="cart-shipping-note" id="cartShippingNote">Add items to see shipping details.</p>
+        </div>
+        <button class="btn-primary btn-block" id="checkoutBtn">Proceed to checkout</button>
+        <button class="btn-ghost btn-block" id="continueShopping">Continue shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick view modal -->
+  <div class="modal" id="quickViewModal" aria-hidden="true">
+    <div class="modal-overlay" id="quickViewOverlay"></div>
+    <div class="modal-panel modal-panel-wide" role="dialog" aria-label="Product quick view">
+      <button class="modal-close" id="quickViewClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="quick-view" id="quickViewContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign in modal -->
+  <div class="modal" id="signInModal" aria-hidden="true">
+    <div class="modal-overlay" id="signInOverlay"></div>
+    <div class="modal-panel modal-panel-narrow" role="dialog" aria-label="Sign in">
+      <button class="modal-close" id="signInClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-modal">
+        <div class="auth-brand">
+          <span class="brand-wordmark dark">amazon</span><span class="brand-smile"></span>
+        </div>
+        <h2>Sign in</h2>
+        <p class="auth-sub">Enter your name to personalize your demo experience.</p>
+        <form id="signInForm" class="auth-form">
+          <label class="field-label" for="signInName">Your name</label>
+          <input type="text" id="signInName" class="field-input" placeholder="e.g. Pankaj" maxlength="40" required />
+          <button type="submit" class="btn-primary btn-block">Continue</button>
+        </form>
+        <p class="auth-note">This is a demo. No real account is created and no data leaves your browser.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location modal -->
+  <div class="modal" id="locationModal" aria-hidden="true">
+    <div class="modal-overlay" id="locationOverlay"></div>
+    <div class="modal-panel modal-panel-narrow" role="dialog" aria-label="Choose your location">
+      <button class="modal-close" id="locationClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-modal">
+        <h2>Choose your location</h2>
+        <p class="auth-sub">Delivery options and availability can vary by location.</p>
+        <form id="locationForm" class="auth-form">
+          <label class="field-label" for="locationInput">Pincode or city</label>
+          <input type="text" id="locationInput" class="field-input" placeholder="e.g. Kushinagar 274403" maxlength="60" required />
+          <button type="submit" class="btn-primary btn-block">Apply</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist drawer -->
+  <div class="drawer" id="wishlistDrawer" aria-hidden="true">
+    <div class="drawer-overlay" id="wishlistOverlay"></div>
+    <div class="drawer-panel" role="dialog" aria-label="Wishlist">
+      <div class="drawer-header">
+        <h3><i class="fa-regular fa-heart"></i> Your Wishlist</h3>
+        <button class="drawer-close" id="wishlistClose" aria-label="Close wishlist"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-body" id="wishlistItems">
+        <!-- Wishlist items rendered by JS -->
+      </div>
+      <div class="drawer-footer">
+        <button class="btn-primary btn-block" id="addWishlistToCart">Add all to cart</button>
+        <button class="btn-ghost btn-block" id="closeWishlist">Continue shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare modal -->
+  <div class="modal" id="compareModal" aria-hidden="true">
+    <div class="modal-overlay" id="compareOverlay"></div>
+    <div class="modal-panel modal-panel-wide" role="dialog" aria-label="Compare products">
+      <button class="modal-close" id="compareClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="compare-modal-content" id="compareContent">
+        <!-- Comparison table rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button data-mobile-nav="home"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button data-mobile-nav="deals"><i class="fa-solid fa-bolt"></i><span>Deals</span></button>
+    <button data-mobile-nav="search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+    <button data-mobile-nav="wishlist"><i class="fa-regular fa-heart"></i><span>Wishlist</span></button>
+    <button data-mobile-nav="cart"><i class="fa-solid fa-cart-shopping"></i><span>Cart</span></button>
+  </nav>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
