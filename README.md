@@ -50,7 +50,7 @@ Open `index.html` directly in a browser, or serve the folder with any static ser
 
 ```bash
 cd "amazon clone"
-python -m http.server 8000
+[python -m http.server 8000](https://pankaj425.github.io/Amazon-Clone/)
 ```
 
 Then visit `http://localhost:8000`.
